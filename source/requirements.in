@@ -4,5 +4,6 @@ python-dotenv
 pillow
 opencv-python-headless
 numpy
+pandas
 streamlit
 pytest

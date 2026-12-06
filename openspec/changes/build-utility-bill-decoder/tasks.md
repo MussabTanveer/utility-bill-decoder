@@ -40,21 +40,21 @@
 - [x] 6.1 Implement `python -m billdecoder.batch --bills DIR --templates DIR --out DIR` (design D11), with per-bill error strings so no cell is empty. Verify that it runs on `test/bills` + `test/csv` and writes `output/level1.csv` and `output/level2.csv`.
 - [x] 6.2 Implement `source/tests/validate_csv.py` (row counts 10/120, order, unchanged columns, parseable single-line JSON with all keys, no empty cells, no PII-pattern hits). Verify that it reports success on the generated outputs.
 - [x] 6.3 Re-run the batch with the cache intact. Verify that zero model calls are logged and the outputs are byte-identical.
-- [ ] 6.4 Commit the core plus the generated `output/` CSVs and push to the public GitHub repo as a safe submission point. Verify that the repo is reachable logged-out and shows `output/`.
+- [x] 6.4 Commit the core plus the generated `output/` CSVs and push to the public GitHub repo as a safe submission point. Verify that the repo is reachable logged-out and shows `output/`.
 
 ## 7. Streamlit app
 
-- [ ] 7.1 Build the upload flow (png/jpg, camera/gallery on phones, 5 MB cap) with image preview, a processing status and the privacy notice beside the uploader. Verify by uploading train/bills/KESC_0008.png locally.
-- [ ] 7.2 Build the details view: summary cards (payable, due date, units, current bill), dates, readings, and charges and taxes tables, with null shown as "Not shown on bill". Verify on one bill per provider.
-- [ ] 7.3 Build Q&A: a chat input plus the 12 suggested questions (routed to templates), with free-form questions going to tool calling. Verify that "How much of my bill is taxes?" on KESC_0008 matches Guide §6.2.
-- [ ] 7.4 Add the batch control, shown only when ENABLE_BATCH_UI=true, plus per-session bill/question limits. Verify that the control is hidden by default, that it writes both CSVs when enabled, and that exceeding the question limit shows a message.
-- [ ] 7.5 Wire friendly error banners for each typed error. Verify manually with no key, a garbage .jpg, an invalid model name and a simulated 429: each shows a readable message with a next step and no stack trace.
+- [x] 7.1 Build the upload flow (png/jpg, camera/gallery on phones, 5 MB cap) with image preview, a processing status and the privacy notice beside the uploader. Verify by uploading train/bills/KESC_0008.png locally.
+- [x] 7.2 Build the details view: summary cards (payable, due date, units, current bill), dates, readings, and charges and taxes tables, with null shown as "Not shown on bill". Verify on one bill per provider.
+- [x] 7.3 Build Q&A: a chat input plus the 12 suggested questions (routed to templates), with free-form questions going to tool calling. Verify that "How much of my bill is taxes?" on KESC_0008 matches Guide §6.2.
+- [x] 7.4 Add the batch control, shown only when ENABLE_BATCH_UI=true, plus per-session bill/question limits. Verify that the control is hidden by default, that it writes both CSVs when enabled, and that exceeding the question limit shows a message.
+- [x] 7.5 Wire friendly error banners for each typed error. Verify manually with no key, a garbage .jpg, an invalid model name and a simulated 429: each shows a readable message with a next step and no stack trace.
 
 ## 8. Submission packaging
 
-- [ ] 8.1 Write `source/README.md`: Python 3.12, exact install, app and batch commands, the AI usage section (Gemini models plus fallback; coding tool Claude Code; "none" for unused categories), the privacy disclosure, design decisions, the provider mapping rules (design D5), and known limitations. Verify that every command in it runs as written.
-- [ ] 8.2 Populate `trajectory/` (coding-agent session exports and prompts, including PLAN.md and this OpenSpec change) and confirm `source/prompts/` holds the extraction and answering prompts. Verify that both folders are non-empty and referenced from the README.
-- [ ] 8.3 Clone fresh into a temp dir, follow the README word for word, start the app and regenerate both CSVs, then grep the tree for keys or `.env`. Verify that every item on the Guide §9.1 checklist is ticked.
+- [x] 8.1 Write `source/README.md`: Python 3.12, exact install, app and batch commands, the AI usage section (Gemini models plus fallback; coding tool Claude Code; "none" for unused categories), the privacy disclosure, design decisions, the provider mapping rules (design D5), and known limitations. Verify that every command in it runs as written.
+- [x] 8.2 Populate `trajectory/` (coding-agent session exports and prompts, including PLAN.md and this OpenSpec change) and confirm `source/prompts/` holds the extraction and answering prompts. Verify that both folders are non-empty and referenced from the README.
+- [x] 8.3 Clone fresh into a temp dir, follow the README word for word, start the app and regenerate both CSVs, then grep the tree for keys or `.env`. Verify that every item on the Guide §9.1 checklist is ticked.
 - [ ] 8.4 (Optional, encouraged) Record a demo of up to 3 minutes in `demo/demo.mp4` covering the Guide §8.6 flow: start the app, upload, Level 1 details, a few answers, CSV generation. Verify that it plays, all on-screen text is readable, and it runs ≤ 3:00.
 
 ## 9. Stretch goals (Guide §7.2, after group 8)
