@@ -167,7 +167,12 @@ def q3(f: BillFacts) -> Answer:
         text += " The bill does not state which month it relates to."
     if r.details["in_charges_list"]:
         label = next((i.label for i in f.line_items if i.type == "fpa"), "FPA")
-        text += f" It is listed in the charges as \"{label}\"."
+        line_total = sum(c.amount for c in l1.charges if c.type == "fpa")
+        if abs(line_total - r.value) <= 0.5:
+            text += f" It is listed in the charges as \"{label}\"."
+        else:  # e.g. a "Total FPA" that also includes the taxes charged on the FPA
+            text += (f" The charge line \"{label}\" is {pkr(line_total)}; the bill's total FPA of {pkr(r.value)} "
+                     "also includes the taxes charged on it.")
     elif None not in (l1.current_bill, l1.payable_within_due_date):
         total = l1.current_bill + (l1.arrears or 0) + r.value
         if abs(total - l1.payable_within_due_date) <= 1:

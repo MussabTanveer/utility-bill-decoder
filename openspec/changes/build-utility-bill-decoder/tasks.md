@@ -17,7 +17,7 @@
 - [x] 2.5 Implement `extract.py` (gate → Gemini call → validate → normalise → notes → readable check) with the on-disk cache (design D8). Verify that a second extraction of the same image makes zero model calls (mocked-client test).
 - [x] 2.6 Hand-label the expected Level 1 JSON for KESC_0008 (from Guide §5.5) and the other 4 training bills under `source/tests/fixtures/`. Write `source/tests/eval_level1.py` (numbers exact, a correct null counts as correct, charges/taxes compared as type+amount multisets). Verify the harness scores 100% when fixtures are compared with themselves.
 - [x] 2.7 Run extraction on the 5 training bills and iterate on the prompt and normalisers until `eval_level1.py` reaches ≥ 95% field accuracy. Verify from the harness report.
-- [ ] 2.8 Run extraction on all 10 test bills and check each record by eye against its image, without hand-editing output. Verify that every field is present and typed, grey-boxed fields are null, and LESCO_0001 gives fpa_month 2026-07, subsidy -566, current_bill 8096 and payable_after_due_date 9245.
+- [x] 2.8 Run extraction on all 10 test bills and check each record by eye against its image, without hand-editing output. Verify that every field is present and typed, grey-boxed fields are null, and LESCO_0001 gives fpa_month 2026-07, subsidy -566, current_bill 8096 and payable_after_due_date 9245.
 
 ## 3. Personal-data protection
 

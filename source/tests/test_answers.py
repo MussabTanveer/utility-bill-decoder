@@ -46,3 +46,14 @@ def test_template_lookup_and_money_format():
     assert template_id_for("  is this a NET-METERED (solar) connection or a standard connection? How did you tell? ") == "Q1"
     assert template_id_for("How much of my bill is taxes?") is None
     assert (pkr(2612.8), pkr(3430), pkr(-0.53)) == ("PKR 2,612.80", "PKR 3,430", "PKR -0.53")
+
+
+def test_q3_names_line_and_total_when_they_differ():
+    from billdecoder.schema import Charge, LineItem
+    f = lesco_0001()
+    f.level1.charges = [Charge(type="energy", amount=938.5), Charge(type="fpa", amount=193.6)]
+    f.line_items = [LineItem(section="charges", label="FUEL PRICE ADJUSTMENT", type="fpa", amount=193.6)]
+    f.fpa_amount, f.fpa_month = 231.5, "2026-02"
+    text = answer_template(f, "Q3").text
+    assert '"FUEL PRICE ADJUSTMENT" is PKR 193.60' in text and "total FPA of PKR 231.50" in text
+    assert "listed in the charges as" in answer_template(kesc_0008(), "Q3").text  # KE: line equals the FPA amount

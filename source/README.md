@@ -67,7 +67,7 @@ Results at submission:
 - `eval_level1.py` scores **89/90** fields on the training bills.
 - `check_answers.py` passes **180/180** answers (15 bills × 12 questions).
 - `validate_csv.py` reports **0 problems**.
-- Each of the 10 test bills was also checked by eye against its image. 9 of them match on every Level 1 field; for LESCO_0008, see Known limitations.
+- Each of the 10 test bills was also checked by eye against its image, and all 10 match on every Level 1 field.
 
 ## Configuration (`.env`)
 | Variable | Meaning |
@@ -84,7 +84,7 @@ Results at submission:
 ## AI usage
 | Category | Used |
 |---|---|
-| **Models and APIs in the solution** | **Google Gemini API** via `google-genai` 3.7.0. `gemini-3.1-flash-lite` is the primary model, used for bill extraction (image + prompt → JSON schema) and free-form app answers (tool calling). `gemini-3.8-flash` is the fallback when the primary is unavailable or out of quota, and the escalation model when a bill fails the cross-checks twice. Of the 15 cached bills, 12 were read by `gemini-3.1-flash-lite` and 2 by `gemini-3.8-flash` (IESCO_0002, KESC_0005); LESCO_0008 is a field-by-field vote across `gemini-3.1-flash-lite` attempts. `gemini-3.6-flash` was used during development until its free daily quota ran out; none of its results are used. |
+| **Models and APIs in the solution** | **Google Gemini API** via `google-genai` 3.7.0. `gemini-3.1-flash-lite` is the primary model, used for bill extraction (image + prompt → JSON schema) and free-form app answers (tool calling). `gemini-3.8-flash` is the fallback when the primary is unavailable or out of quota, and the escalation model when a bill fails the cross-checks twice. Of the 15 cached bills, 12 were read by `gemini-3.1-flash-lite` and 3 by `gemini-3.8-flash` (IESCO_0002, KESC_0005, and LESCO_0008 as a field-by-field vote across three `gemini-3.8-flash` attempts). `gemini-3.6-flash` was used during development until its free daily quota ran out; none of its results are used. |
 | **OCR** | none |
 | **Other AI or cloud services** | none. No invoice or receipt extraction services are used. |
 | **AI coding tools** | **Claude Code** (Claude Opus 5.5) for planning, the spec-driven change and implementation. See [`../trajectory/`](../trajectory/). |
@@ -161,7 +161,7 @@ BillFacts = Level 1 (18 fields) + history, FPA month, late surcharges, % split, 
 
 ## Known limitations
 - **Free-tier quota.** About 20 requests per model per day, and `gemini-3.8-flash` is often overloaded. New bills can fail with a clear "quota used up" message. Every visitor to the public app shares one key, which is why the session limits exist. The sample bills and the 12 suggested questions cost nothing, because they come from the cache.
-- **Extraction errors that the cross-checks can't detect.** On LESCO_0008, the lite model gives some charge lines the wrong **type**: FPA 193.6 as `meter_rent`, fixed 400 as `quarterly_adjustment`. The amounts are right. Escalation couldn't reach the stronger model at the time. On KESC_0004, a printed "Rs.0" after-due-date amount comes back as null instead of 0.
+- **Extraction errors that the cross-checks can't detect.** The checks test amounts, not charge **types**. On LESCO_0008, the lite model labelled some charge lines wrongly (FPA 193.6 as `meter_rent`) and the checks couldn't catch it, so that bill was re-read with `gemini-3.8-flash` and now matches. On the training bill KESC_0004, a printed "Rs.0" after-due-date amount comes back as null instead of 0.
 - **The history-completeness check assumes** 12 rows on LESCO/IESCO and 13 on KE, which every provided bill prints. One training bill (LESCO_0005) was cached with 11 history rows, before this check existed.
 - **No image redaction.** Identifiers that the grey boxes miss (for example the meter-photo overlays) are visible to Google, but never appear in any output.
 - **Line-item explanations are general.** They come from a fixed, hand-written glossary (English and Urdu) matched on each line's label and type. They describe what a kind of charge is, not how this particular bill computed it. Answers to questions are always in English (Guide §6.1).
