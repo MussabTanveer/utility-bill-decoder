@@ -56,3 +56,62 @@ level1.csv has 10 rows and level2.csv has 120 rows, in the original order.
 19. start group 7
 
 20. start group 8. For 8.3, I am not sure whether a full run to geenrate the CSVs is required as it may not work due to daily limit on gemini free tier.
+
+21. LESCO_0008 still has wrong charge types (task 2.8). One retry on the stronger model, about 3 requests, could fix it whenever it isn't overloaded.
+Can we please try this?
+
+22. Start group 9.
+For 9.1, I think Streamlit already provides a mobile-friendly view so just double check if any adjustments are needed. No need for the Playwright automation.
+For 9.5, please guide me during the deployment. I haven't created any account on Streamlit yet.
+
+23. App URL is https://utility-bill-ai.streamlit.app/
+
+24. I have pushed the changes.
+
+25. Do we need to commit the .claude/settings.json?
+
+26. Yes
+
+27. I have pushed the changes.
+
+28. <command-message>openspec-propose</command-message>
+<command-name>/openspec-propose</command-name>
+
+29. I think the UI can be improved. We have the Claude Code plugin for the frontend-design as well as the superpowers. The UI should still remain simple to provide clarity and easy to navigate and should not be cluttered.
+
+30. Please do not commit and push any change unless I test it locally.
+
+31. <command-message>openspec-apply-change</command-message>
+<command-name>/openspec-apply-change</command-name>
+<command-args>refine-app-ui</command-args>
+
+32. I think the number '0' looks weird due to the font being used.
+Also, the system, light, dark theme were good options which are no longer there.
+
+33. Since this is a challenge by the organization, can we use the colors of the oragnization? I will attach a sample picture of the challege post. I am not sure how we can deal with the light an dark theme options if we go with organization colors.[Image #3]
+
+34. I tested it locally, commit the changes
+
+35. refine-app-ui can be archived now.
+
+36. commit it now
+
+37. I have pushed the changes. Also, added a new free tier gemini api key so you can resume the 2.8 task for LESCO_0008 now
+
+38. Meanwhile Help me with the demo, please?
+Up to 3 minutes, with all on-screen content readable. Audio isn't required. Show:
+
+
+•    Starting the app.
+•    Uploading a bill, with the image visible.
+•    The extracted Level 1 details for that bill.
+•    Answers to a few questions about the same bill.
+•    Generating level1.csv and level2.csv for the test bills.
+
+Just let me know scene by scene so that I cover everything and don't miss out any feature.
+
+39. Yes, commit
+
+40. stop the application.
+
+41. Update all the trajactory files.

@@ -27,6 +27,7 @@ MAX_INPUT = 600
 
 
 def clean(text: str) -> str:
+    text = re.sub(r"</?pasted_content[^>]*>\n?", "", text)  # internal wrapper around pasted text
     for term in sorted(TERMS, key=len, reverse=True):  # anywhere, any case, even inside other words
         text = re.sub(re.escape(term), "[redacted]", text, flags=re.IGNORECASE)
     for pattern in PATTERNS:

@@ -7,7 +7,8 @@ Guide §8.4 asks for the LLM interaction history (trajectory), the AI API prompt
 | Coding-agent prompts (everything typed to Claude Code) | [`coding-agent-prompts.md`](coding-agent-prompts.md) |
 | Full coding session: prompts, Claude Code's replies, every tool call with a trimmed result | [`claude-code-session.md`](claude-code-session.md) |
 | The initial plan Claude wrote from the Participant Guide | [`PLAN.md`](PLAN.md) |
-| The spec-driven change the work followed (proposal, specs, design, tasks) | [`../openspec/changes/build-utility-bill-decoder/`](../openspec/changes/build-utility-bill-decoder/) |
+| The spec-driven change for the solution and app (proposal, specs, design, tasks) | [`../openspec/changes/build-utility-bill-decoder/`](../openspec/changes/build-utility-bill-decoder/) |
+| The follow-up UI change (bill headline, 10Pearls palette, quick-question chips), archived | [`../openspec/changes/archive/2026-12-06-refine-app-ui/`](../openspec/changes/archive/2026-12-06-refine-app-ui/) |
 | AI API prompts used by the solution | [`../source/prompts/`](../source/prompts/) |
 
 ## AI API prompts (`source/prompts/`)
@@ -22,4 +23,4 @@ Guide §8.4 asks for the LLM interaction history (trajectory), the AI API prompt
 python trajectory/export_transcript.py ~/.claude/projects/<project>/<session>.jsonl trajectory/
 ```
 
-The export keeps prompts, visible replies and tool calls. It **removes** the bill images the agent looked at, base64 data, hidden reasoning and internal bookkeeping records. Every line goes through the project's identifier scrubber (GPS coordinates, ID-number shapes), plus a redaction list for personal names seen on meter-photo overlays and email addresses. No API key appears in the log.
+The whole project was built in one Claude Code session, so a single export covers planning, implementation, deployment, the UI refinement and the final LESCO_0008 re-read. The export keeps prompts, visible replies and tool calls. It **removes** the bill images the agent looked at, base64 data, hidden reasoning and internal bookkeeping records. Every line goes through the project's identifier scrubber (GPS coordinates, ID-number shapes), plus a redaction list for personal names seen on meter-photo overlays and email addresses. No API key appears in the log.
