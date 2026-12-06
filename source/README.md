@@ -30,7 +30,13 @@ Check the key and model (optional): `python -m billdecoder.check`
 cd source
 streamlit run app.py
 ```
-Open http://localhost:8501. Upload a PNG/JPG bill, or pick a sample bill from the list. You'll see the image, summary amounts, dates and readings, the charges and taxes tables, and a question box with the 12 suggested questions. To show the **Generate CSVs** control in the sidebar, start it with `ENABLE_BATCH_UI=true streamlit run app.py`.
+Open http://localhost:8501. Upload a PNG/JPG bill (on a phone, take a photo or choose one from the gallery), or pick a sample bill from the list. You'll see the summary amounts and the bill image, then four tabs:
+- **Details:** dates, readings, and the charges and taxes tables
+- **Line items explained:** a plain-language explanation of every charge and tax line, in **English or Urdu**
+- **Usage history:** a chart of the consumption history printed on the bill
+- **Compare:** any two bills opened in the session, side by side
+
+Below the tabs is a question box with the 12 suggested questions. To show the **Generate CSVs** control in the sidebar, start it with `ENABLE_BATCH_UI=true streamlit run app.py`.
 
 ## Generate the CSVs for a folder of bills
 ```bash
@@ -48,7 +54,7 @@ To re-extract from the images instead, delete `source/.cache/extract/` (or a sin
 ## Tests and quality checks
 ```bash
 cd source
-pytest                                 # 182 unit, integration and app tests (no API calls)
+pytest                                 # 190 unit, integration and app tests (no API calls)
 python tests/eval_level1.py            # Level 1 accuracy on the 5 hand-labelled training bills
 python tests/check_answers.py          # Level 2 answer rules for every cached bill
 ```
@@ -120,6 +126,12 @@ BillFacts = Level 1 (18 fields) + history, FPA month, late surcharges, % split, 
 - **Templates for Q1–Q12, tools for free-form questions.** The 12 known questions need no model call and cannot get a number wrong. Free-form questions use Gemini function calling over the same calculators plus an arithmetic-only `compute` tool. Before an answer is shown, every number in it is checked against the bill facts and the tool results; a failing answer is regenerated once, then replaced by a safe fallback.
 - **Privacy by data minimisation.** The extraction schema has no field that could hold a name, address or ID number, and every extracted string and answer is scrubbed. Images are not redacted before the API call, because the providers' grey boxes cover most identifiers and OCR masking risks hiding amounts. **Bill images are sent to Google's Gemini API as uploaded, and free-tier data may be used by Google to improve its products.** The app says this next to the uploader. Uploaded images are never written to disk or logs.
 
+### Stretch goals (Guide §7.2)
+- **Line items explained (English/Urdu):** `billdecoder/glossary.py` matches the printed label first (FCA, PHL, MUCT/KMC, GST on FPA, TV fee, peak/off-peak…), then falls back to the Guide §5.4 type. It fills in only extracted facts, such as the FPA month. No model call is made, so it costs no quota and invents no figures.
+- **Usage history chart:** an Altair bar chart of the printed history, with the billed month highlighted. It shows only the months the bill prints, and notes when negative units are net solar export.
+- **Compare two bills:** `billdecoder/compare.py` compares the summary amounts and per-type charge and tax totals (B − A, absolute and %). A value missing on one bill shows "Not shown on bill", with no difference. Notes flag different providers or itemised vs combined taxes.
+- **Mobile-friendly view:** Streamlit's layout stacks columns on narrow screens. The summary comes before the bill image, the views are tabs, and tables scroll inside themselves. Checked at 360 and 390 px wide with no horizontal page scroll.
+
 ### Level 1 mapping rules (applied consistently)
 - **K-Electric:**
   - One charge per "Bill Calculation" line: Fixed → `fixed`; each Variable, Peak or Off-Peak line → `energy`; each Uniform Quarterly Adjustment line → `quarterly_adjustment`; FCA → `fpa`; Additional Surcharge (PHL) → `surcharge`.
@@ -148,7 +160,7 @@ BillFacts = Level 1 (18 fields) + history, FPA month, late surcharges, % split, 
 - **Extraction errors that the cross-checks can't detect.** On LESCO_0008, the lite model gives some charge lines the wrong **type**: FPA 193.6 as `meter_rent`, fixed 400 as `quarterly_adjustment`. The amounts are right. Escalation couldn't reach the stronger model at the time. On KESC_0004, a printed "Rs.0" after-due-date amount comes back as null instead of 0.
 - **The history-completeness check assumes** 12 rows on LESCO/IESCO and 13 on KE, which every provided bill prints. One training bill (LESCO_0005) was cached with 11 history rows, before this check existed.
 - **No image redaction.** Identifiers that the grey boxes miss (for example the meter-photo overlays) are visible to Google, but never appear in any output.
-- **Explanations are in English.** Urdu line-item explanations, the history chart, two-bill comparison and a public deployment are stretch goals, not built yet.
+- **Line-item explanations are general.** They come from a fixed, hand-written glossary (English and Urdu) matched on each line's label and type. They describe what a kind of charge is, not how this particular bill computed it. Answers to questions are always in English (Guide §6.1).
 - **The answer checker** traces numbers by value, so a correct-looking number taken from the wrong field could still pass. The hand-worked unit tests in `tests/test_analytics.py` cover the arithmetic.
 
 ## Project layout
@@ -156,7 +168,7 @@ BillFacts = Level 1 (18 fields) + history, FPA month, late surcharges, % split, 
 source/
   app.py                  Streamlit app
   billdecoder/            config, imaging, llm (Gemini client), schema, extract, normalize,
-                          privacy, analytics, answer, batch, check
+                          privacy, analytics, answer, batch, check, glossary, compare
   prompts/                prompts sent to Gemini
   tests/                  pytest suite, fixtures, eval_level1.py, check_answers.py, validate_csv.py
   .cache/extract/         committed extraction cache (model JSON only)

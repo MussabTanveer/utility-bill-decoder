@@ -9,16 +9,20 @@ answers live only in their own session (st.session_state); uploaded images are k
 from __future__ import annotations
 
 import hashlib
+import html
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
 from billdecoder.analytics import month_label
 from billdecoder.answer import TEMPLATE_QUESTIONS, answer_question, day, pkr
 from billdecoder.batch import run_batch
+from billdecoder.compare import compare_bills
 from billdecoder.config import SOURCE_DIR, BillDecoderError, MissingApiKey, QuotaExceeded, load_settings
 from billdecoder.extract import Extractor
+from billdecoder.glossary import explained_lines
 from billdecoder.llm import LLMClient
 from billdecoder.schema import BillFacts
 
@@ -67,27 +71,36 @@ def session() -> dict:
     ss.setdefault("current", None)  # image sha
     ss.setdefault("chats", {})      # image sha -> [(question, answer_text, source)]
     ss.setdefault("questions_asked", 0)
+    ss.setdefault("last_input", None)  # sha of the file/sample last chosen in the widgets
     return ss
 
 
 def process_bill(name: str, data: bytes, settings) -> None:
+    """Read a newly chosen bill once; reruns with the same widget value do nothing (no repeated API calls)."""
     ss = session()
     sha = hashlib.sha256(data).hexdigest()
+    if sha == ss.last_input:
+        if ss.get("last_error") is not None:  # keep showing why it failed, with a way to retry
+            show_error(ss.last_error)
+            if st.button("Try again"):
+                ss.last_input = ss.last_error = None
+                st.rerun()
+        return  # otherwise keep whichever bill the user is viewing
+    ss.last_input, ss.last_error = sha, None
     if sha not in ss.bills:
         if len(ss.bills) >= settings.session_bill_limit:
             st.warning(f"You've reached this session's limit of {settings.session_bill_limit} bills. "
                        "Reload the page to start a new session.")
             return
-        error = None
         with st.status("Reading your bill...", expanded=False) as status:
             try:
                 facts = get_extractor(settings).extract(data)
                 status.update(label="Bill read", state="complete")
             except Exception as exc:
-                error = exc
+                ss.last_error = exc
                 status.update(label="Could not read this bill", state="error")
-        if error is not None:  # outside the collapsed status box, so the banner is visible
-            show_error(error)
+        if ss.last_error is not None:  # outside the collapsed status box, so the banner is visible
+            show_error(ss.last_error)
             return
         ss.bills[sha] = {"name": name, "facts": facts, "image": data}
     ss.current = sha
@@ -115,7 +128,7 @@ def line_table(facts: BillFacts, section: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def render_details(facts: BillFacts) -> None:
+def render_summary(facts: BillFacts) -> None:
     l1 = facts.level1
     st.subheader(f"{l1.provider or 'Bill'} · {show(l1.bill_month, 'month')}")
     c1, c2 = st.columns(2)
@@ -125,6 +138,9 @@ def render_details(facts: BillFacts) -> None:
     c3.metric("Units this month", show(l1.units_consumed, "units"))
     c4.metric("Current bill", show(l1.current_bill, "pkr"))
 
+
+def render_details(facts: BillFacts) -> None:
+    l1 = facts.level1
     with st.expander("Dates, readings and account details", expanded=True):
         details = {
             "Tariff": show(l1.tariff, "text"),
@@ -157,6 +173,95 @@ def render_details(facts: BillFacts) -> None:
     else:
         st.dataframe(taxes, hide_index=True, use_container_width=True)
     st.caption(f"Total taxes: {show(l1.total_taxes, 'pkr')}")
+
+
+def render_explanations(facts: BillFacts, sha: str) -> None:
+    lang = st.radio("Language", ["English", "اردو (Urdu)"], horizontal=True, key=f"lang-{sha[:8]}")
+    code = "ur" if lang.startswith("اردو") else "en"
+    rows = explained_lines(facts, code)
+    if not rows:
+        st.caption("No charge or tax lines were read from this bill.")
+        return
+    for section, title in (("charges", "Charges"), ("taxes", "Taxes")):
+        items = [r for r in rows if r["section"] == section]
+        if not items:
+            continue
+        st.markdown(f"**{title}**")
+        for r in items:
+            amount = pkr(r["amount"])
+            if code == "ur":
+                st.markdown(f'<div dir="rtl" style="text-align:right; margin-bottom:0.75rem">'
+                            f'<b>{html.escape(r["label"])}</b> &nbsp;<span dir="ltr">{html.escape(amount)}</span><br>'
+                            f'{html.escape(r["explanation"])}</div>', unsafe_allow_html=True)
+            else:
+                st.markdown(f"**{r['label']}**: {amount}  \n{r['explanation']}")
+    st.caption("Explanations are general descriptions of each kind of line; amounts are as printed on this bill.")
+
+
+def render_history(facts: BillFacts) -> None:
+    current = facts.level1.bill_month
+    rows = [{"month": r.month, "units": r.units} for r in facts.history if r.units is not None]
+    if current and facts.level1.units_consumed is not None and all(r["month"] != current for r in rows):
+        rows.append({"month": current, "units": facts.level1.units_consumed})
+    if not rows:
+        st.caption("This bill does not print a consumption history.")
+        return
+    df = pd.DataFrame(sorted(rows, key=lambda r: r["month"]))
+    df["Month"] = [month_label(m)[:3] + " " + m[2:4] for m in df["month"]]
+    df["Period"] = ["Billed month" if m == current else "History" for m in df["month"]]
+    chart = (
+        alt.Chart(df)
+        .mark_bar()
+        .encode(
+            x=alt.X("Month:N", sort=list(df["Month"]), title=None, axis=alt.Axis(labelAngle=-45)),
+            y=alt.Y("units:Q", title="Units"),
+            color=alt.Color("Period:N", scale=alt.Scale(domain=["History", "Billed month"], range=["#9aa5b1", "#d9480f"]),
+                            legend=alt.Legend(orient="bottom", title=None)),
+            tooltip=[alt.Tooltip("Month:N"), alt.Tooltip("units:Q", title="Units")],
+        )
+        .properties(height=260)
+    )
+    st.altair_chart(chart, use_container_width=True)
+    note = f"{len(df)} months as printed on the bill"
+    if facts.level1.provider == "KE":
+        note += " (K-Electric prints a 13-month usage chart)"
+    if (df["units"] < 0).any():
+        note += "; negative values are net solar export on this net-metered connection"
+    st.caption(note + ".")
+
+
+def render_compare(sha: str) -> None:
+    ss = session()
+    others = {k: v for k, v in ss.bills.items() if k != sha}
+    if not others:
+        st.caption("Upload (or pick) another bill to compare it with this one. Bills you open in this session "
+                   "stay available here.")
+        return
+    labels = {k: f"{v['name']} ({show(v['facts'].level1.bill_month, 'month')})" for k, v in others.items()}
+    other = st.selectbox("Compare with", list(others), format_func=labels.get, key=f"cmp-{sha[:8]}")
+    a, b = others[other]["facts"], ss.bills[sha]["facts"]
+    rows, notes = compare_bills(a, b)
+    name_a, name_b = others[other]["name"], ss.bills[sha]["name"]
+
+    def cell(value, kind):
+        if value is None:
+            return NOT_SHOWN
+        return show(value, kind) if kind in ("pkr", "units") else str(value)
+
+    def diff(r):
+        if r.difference is None:
+            return "" if r.kind == "text" else "n/a"
+        sign = "+" if r.difference > 0 else ""
+        base = f"{sign}{r.difference:,.2f}".replace(".00", "")
+        return base + (f" ({sign}{r.difference_pct:.1f}%)" if r.difference_pct is not None else "")
+
+    table = pd.DataFrame({"": [r.label for r in rows], name_a: [cell(r.a, r.kind) for r in rows],
+                          name_b: [cell(r.b, r.kind) for r in rows], "Difference (B - A)": [diff(r) for r in rows]})
+    st.dataframe(table, hide_index=True, use_container_width=True)
+    st.caption(f"A = {name_a}, B = {name_b} (the bill you are viewing). Differences are calculated from the "
+               "extracted figures.")
+    for n in notes:
+        st.info(n, icon="ℹ️")
 
 
 def ask(facts: BillFacts, sha: str, question: str, settings) -> None:
@@ -259,18 +364,32 @@ def main() -> None:
     if settings.enable_batch_ui:
         render_batch(settings)
 
+    if len(ss.bills) > 1:
+        names = {k: f"{v['name']} ({show(v['facts'].level1.bill_month, 'month')})" for k, v in ss.bills.items()}
+        ss.current = st.radio("Your bills this session", list(names), format_func=names.get,
+                              index=list(names).index(ss.current) if ss.current in names else 0, horizontal=True)
     current = ss.bills.get(ss.current) if ss.current else None
     if current is None:
         return
-    if upload is None and sample == "—":
-        return
     facts: BillFacts = current["facts"]
-    st.image(current["image"], caption=current["name"], use_container_width=True)
+    sha = ss.current
+    render_summary(facts)
+    with st.expander("Bill image", expanded=True):
+        st.image(current["image"], caption=current["name"], use_container_width=True)
     for note in facts.notes:
         st.caption(f"Note from reading the bill: {note}")
-    render_details(facts)
+    # A key keeps the chosen tab across reruns (e.g. when switching the explanation language).
+    details, explained, history, compare = st.tabs(["Details", "Line items explained", "Usage history", "Compare"],
+                                                   key="bill-view")
+    with details:
+        render_details(facts)
+    with explained:
+        render_explanations(facts, sha)
+    with history:
+        render_history(facts)
+    with compare:
+        render_compare(sha)
     st.divider()
-    render_qa(facts, ss.current, settings)
-
+    render_qa(facts, sha, settings)
 
 main()

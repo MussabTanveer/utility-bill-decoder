@@ -92,3 +92,28 @@ def test_batch_control_visible_when_enabled(env, monkeypatch):
     monkeypatch.setenv("ENABLE_BATCH_UI", "true")
     at = run()
     assert [b.label for b in at.sidebar.button] == ["Generate CSVs"]
+
+
+def test_tabs_explanations_chart_and_compare(env):
+    at = pick(run(), "KESC_0008")
+    assert [t.label for t in at.tabs] == ["Details", "Line items explained", "Usage history", "Compare"]
+    page = " ".join(m.value for m in at.markdown)
+    assert "Fuel price adjustment" in page and "in February 2026" in page
+    assert any("13-month usage chart" in c.value for c in at.caption)
+    assert any("Upload (or pick) another bill" in c.value for c in at.caption)  # nothing to compare yet
+    at.radio[0].set_value("اردو (Urdu)").run()  # explanation language
+    assert any("فروری 2026" in m.value for m in at.markdown)
+
+
+def test_switch_between_session_bills_and_compare(env):
+    at = pick(run(), "KESC_0008")
+    at.selectbox[0].select("LESCO_0001").run()
+    switcher = next(r for r in at.radio if r.label == "Your bills this session")
+    assert len(switcher.options) == 2
+    cmp = at.dataframe[-1].value
+    assert list(cmp.columns)[-1] == "Difference (B - A)"
+    assert cmp.set_index("").loc["Units consumed", "Difference (B - A)"] == "+37 (+24.5%)"
+    import hashlib
+    kesc = hashlib.sha256((Path(APP).parents[1] / "train/bills/KESC_0008.png").read_bytes()).hexdigest()
+    switcher.set_value(kesc).run()  # back to KESC_0008: must not snap back to LESCO_0001
+    assert {m.label: m.value for m in at.metric}["Current bill"] == "PKR 3,430.24"
