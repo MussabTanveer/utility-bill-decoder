@@ -63,7 +63,7 @@
 - [x] 9.2 Line-item explanations (design D12): write the English and Urdu glossary for every charge/tax type and common printed label, render an explanation beside each line, and add an English/Urdu toggle. Verify with a unit test that every type in Guide §5.4 has both texts, and by eye on one bill per provider in both languages.
 - [x] 9.3 Consumption-history chart (design D14) from `BillFacts.history`, with the current month highlighted. Verify that it renders 12 months plus current for a LESCO bill and only the printed months for a KE bill.
 - [x] 9.4 Two-bill comparison (design D13): let the session hold a second bill and show the side-by-side table with code-computed differences, "Not shown on bill" for nulls, and a note when the providers differ. Verify with a unit test of the diff function, and manually with two test bills.
-- [ ] 9.5 Deploy to Streamlit Community Cloud (main file `source/app.py`, key in Secrets) and add the public URL to the README. Verify on a phone over mobile data that upload → details → 2 questions works, that the batch control is hidden, and that the logs show no image bytes.
+- [x] 9.5 Deploy to Streamlit Community Cloud (main file `source/app.py`, key in Secrets) and add the public URL to the README. Verify on a phone over mobile data that upload → details → 2 questions works, that the batch control is hidden, and that the logs show no image bytes.
 
 ## Workflow follow-up
 

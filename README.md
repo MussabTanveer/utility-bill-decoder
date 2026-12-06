@@ -2,6 +2,7 @@
 
 An AI-powered app that reads K-Electric, LESCO and IESCO electricity bills, extracts their details and answers questions about them.
 
+- **Live app:** https://utility-bill-ai.streamlit.app/
 - **Setup, commands, AI usage, design decisions and limitations:** [`source/README.md`](source/README.md)
 - **Generated results:** [`output/level1.csv`](output/level1.csv), [`output/level2.csv`](output/level2.csv)
 - **LLM trajectory, prompts and coding-agent history:** [`trajectory/`](trajectory/)

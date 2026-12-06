@@ -6,6 +6,8 @@ An AI-powered decoder for Pakistani electricity bills (K-Electric, LESCO, IESCO)
 - **Level 2:** deterministic calculators compute every number. The 12 template questions are answered from templates, and free-form questions in the app are answered by Gemini using those calculators as tools.
 - **App:** Streamlit. Upload a bill, see its details, ask questions, and generate the CSVs.
 
+**Live app:** https://utility-bill-ai.streamlit.app/ (Streamlit Community Cloud; works on phones. It may take about 30 s to wake up after a few days without visits.)
+
 ## Requirements
 - **Python 3.12**. Dependencies are pinned with exact versions in [`requirements.txt`](requirements.txt), generated from `requirements.in` by `uv pip compile`.
 - A Google AI Studio API key is needed **only to read new bills or ask free-form questions**. Regenerating the submission CSVs needs no key (see [Reproducing the CSVs](#reproducing-the-csvs-without-api-calls)).
@@ -156,7 +158,7 @@ BillFacts = Level 1 (18 fields) + history, FPA month, late surcharges, % split, 
 - **Net-metered bills:** answers explain that history units are net of solar export.
 
 ## Known limitations
-- **Free-tier quota.** About 20 requests per model per day, and `gemini-3.8-flash` is often overloaded. New bills can fail with a clear "quota used up" message. If the app were deployed publicly, every visitor would share one key, which is why the session limits exist.
+- **Free-tier quota.** About 20 requests per model per day, and `gemini-3.8-flash` is often overloaded. New bills can fail with a clear "quota used up" message. Every visitor to the public app shares one key, which is why the session limits exist. The sample bills and the 12 suggested questions cost nothing, because they come from the cache.
 - **Extraction errors that the cross-checks can't detect.** On LESCO_0008, the lite model gives some charge lines the wrong **type**: FPA 193.6 as `meter_rent`, fixed 400 as `quarterly_adjustment`. The amounts are right. Escalation couldn't reach the stronger model at the time. On KESC_0004, a printed "Rs.0" after-due-date amount comes back as null instead of 0.
 - **The history-completeness check assumes** 12 rows on LESCO/IESCO and 13 on KE, which every provided bill prints. One training bill (LESCO_0005) was cached with 11 history rows, before this check existed.
 - **No image redaction.** Identifiers that the grey boxes miss (for example the meter-photo overlays) are visible to Google, but never appear in any output.
