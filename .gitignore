@@ -21,3 +21,6 @@ __pycache__/
 
 # Local redaction terms for the trajectory export (personal names); never commit
 trajectory/.redact-terms
+
+# Demo: commit only the compressed demo/demo.mp4, not the screen-recording original
+demo/*.mov

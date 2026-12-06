@@ -6,7 +6,7 @@ An AI-powered decoder for Pakistani electricity bills (K-Electric, LESCO, IESCO)
 - **Level 2:** deterministic calculators compute every number. The 12 template questions are answered from templates, and free-form questions in the app are answered by Gemini using those calculators as tools.
 - **App:** Streamlit. Upload a bill, see its details, ask questions, and generate the CSVs.
 
-**Live app:** https://utility-bill-ai.streamlit.app/ (Streamlit Community Cloud; works on phones. It may take about 30 s to wake up after a few days without visits.)
+**Live app:** https://utility-bill-ai.streamlit.app/ · **Demo video (2 min):** [`../demo/demo.mp4`](../demo/demo.mp4) (Streamlit Community Cloud; works on phones. It may take about 30 s to wake up after a few days without visits.)
 
 ## Requirements
 - **Python 3.12**. Dependencies are pinned with exact versions in [`requirements.txt`](requirements.txt), generated from `requirements.in` by `uv pip compile`.

@@ -55,7 +55,7 @@
 - [x] 8.1 Write `source/README.md`: Python 3.12, exact install, app and batch commands, the AI usage section (Gemini models plus fallback; coding tool Claude Code; "none" for unused categories), the privacy disclosure, design decisions, the provider mapping rules (design D5), and known limitations. Verify that every command in it runs as written.
 - [x] 8.2 Populate `trajectory/` (coding-agent session exports and prompts, including PLAN.md and this OpenSpec change) and confirm `source/prompts/` holds the extraction and answering prompts. Verify that both folders are non-empty and referenced from the README.
 - [x] 8.3 Clone fresh into a temp dir, follow the README word for word, start the app and regenerate both CSVs, then grep the tree for keys or `.env`. Verify that every item on the Guide §9.1 checklist is ticked.
-- [ ] 8.4 (Optional, encouraged) Record a demo of up to 3 minutes in `demo/demo.mp4` covering the Guide §8.6 flow: start the app, upload, Level 1 details, a few answers, CSV generation. Verify that it plays, all on-screen text is readable, and it runs ≤ 3:00.
+- [x] 8.4 (Optional, encouraged) Record a demo of up to 3 minutes in `demo/demo.mp4` covering the Guide §8.6 flow: start the app, upload, Level 1 details, a few answers, CSV generation. Verify that it plays, all on-screen text is readable, and it runs ≤ 3:00.
 
 ## 9. Stretch goals (Guide §7.2, after group 8)
 
