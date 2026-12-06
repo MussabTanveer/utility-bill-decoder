@@ -40,6 +40,8 @@ Open http://localhost:8501. Upload a PNG/JPG bill (on a phone, take a photo or c
 
 Below the tabs is a question box with the 12 suggested questions. To show the **Generate CSVs** control in the sidebar, start it with `ENABLE_BATCH_UI=true streamlit run app.py`.
 
+**Look and feel:** the theme (light and dark palettes, with a System/Light/Dark picker in the ⋮ menu; the Noto Sans typeface; no developer controls such as Deploy) is in `source/.streamlit/config.toml`. Streamlit Community Cloud runs from the repo root and reads `.streamlit/config.toml` there, which is a symlink to the same file. `tests/test_theme_config.py` checks that the two match. After deploying, check the live app shows the theme. If Cloud ignores the symlink, replace it with a copy of the file; the test still keeps the copies identical.
+
 ## Generate the CSVs for a folder of bills
 ```bash
 cd source

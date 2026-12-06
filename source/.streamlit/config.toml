@@ -1,0 +1,55 @@
+# Visual system for the app (openspec change refine-app-ui, design D1/D7), using the 10Pearls
+# colours from the App Challenge post: indigo, violet, mint, lavender and yellow. Yellow is used
+# only behind the due date. The repo-root .streamlit/config.toml links here so Streamlit Community
+# Cloud (which runs from the repo root) uses the same file.
+
+[client]
+# "viewer": keep the app menu for visitors (Settings -> System / Light / Dark theme) but hide
+# developer options such as "Deploy". Also hide the data export/search icons on tables.
+toolbarMode = "viewer"
+disableDataExport = true
+
+[server]
+# The uploader then states the real limit (the app also checks MAX_UPLOAD_MB).
+maxUploadSize = 5
+
+[theme]
+# Noto Sans: plain, open figures for amounts and dates, and the Latin companion of Noto Nastaliq Urdu
+# (used for the Urdu explanations), so English and Urdu share one type family.
+font = "Noto Sans:https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap, sans-serif"
+headingFont = "Noto Sans:https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap, sans-serif"
+baseFontSize = 16
+headingFontWeights = 700
+headingFontSizes = ["2rem", "1.5rem", "1.25rem", "1.1rem", "1rem", "1rem"]
+baseRadius = "6px"
+buttonRadius = "6px"
+showWidgetBorder = true
+paddingTop = "2.5rem"
+
+[theme.light]
+# 10Pearls palette (from the App Challenge post): white cards, violet actions, indigo headline.
+primaryColor = "#5D47D8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F1FA"
+textColor = "#201941"
+linkColor = "#5D47D8"
+borderColor = "#D8D2F2"
+dataframeBorderColor = "#D8D2F2"
+dataframeHeaderBackgroundColor = "#F3F1FA"
+dataframeHeaderTextColor = "#201941"
+greenColor = "#1C7A4E"
+chartCategoricalColors = ["#A59AE6", "#5D47D8"]
+
+[theme.dark]
+# The post's indigo canvas, with mint for the headline and actions.
+primaryColor = "#BCDCCC"
+backgroundColor = "#37288A"
+secondaryBackgroundColor = "#45369A"
+textColor = "#FFFFFF"
+linkColor = "#BCDCCC"
+borderColor = "#5A4BA8"
+dataframeBorderColor = "#5A4BA8"
+dataframeHeaderBackgroundColor = "#45369A"
+dataframeHeaderTextColor = "#FFFFFF"
+greenColor = "#BCDCCC"
+chartCategoricalColors = ["#D8D2F2", "#BCDCCC"]
