@@ -30,14 +30,21 @@ What the bills show, and why it shapes the design:
 - *Alternative:* a FastAPI backend plus a React frontend. Rejected because two codebases buy no score.
 
 ### D2. Gemini vision as the extractor
-One `google-genai` call per bill sends the image plus an extraction prompt, with a JSON response schema built from the Pydantic `BillFacts` model. The model name comes from `MODEL_NAME`, with `FALLBACK_MODEL_NAME` used on model-not-found or persistent errors. A `python -m billdecoder.check` command verifies the key and the model.
+One `google-genai` call per bill sends the image plus an extraction prompt, with a JSON response schema built from the Pydantic `RawBill` model (values as printed; code normalises them into `BillFacts`, see D4).
+
+**Retry when the printed amounts disagree.** Even at temperature 0, hard phone photos vary between runs. On IESCO_0002, two of three runs shifted values up a row. So each result is scored: failed cross-checks (charge lines vs total_charges, tax lines vs total_taxes, total_charges + total_taxes vs current_bill, current_bill + arrears (+FPA, or the net-metering credit) vs payable) plus missing core fields. A short history (fewer than 12 LESCO/IESCO rows or 13 KE chart months) also counts. A score of 0 is accepted. Otherwise the call is repeated, up to 3 attempts, and **the third attempt is escalated to the fallback model**. A repeated mistake by one model doesn't fix itself on retry (seen on IESCO_0002 and KESC_0005 with the lite model). The lowest score wins. On a tie, the escalated model's answer wins, because repeated runs of one model make correlated mistakes and would outvote it. With no escalation, fields are voted on across attempts.
+
+**Models (free tier, chosen 2026-12-06):** `gemini-3.1-flash-lite` is primary and `gemini-3.8-flash` is the fallback/escalation model. The free tier allows only about 20 requests per model per day (`gemini-3.6-flash` ran out after one full run), and `gemini-3.8-flash` was often overloaded (503/504). The lite model scored 89/90 on the training fixtures. 429 responses honour Gemini's `retryDelay`; a daily-quota 429 or a persistent 5xx moves straight to the other model; every request has a 180 s timeout. A bill whose own printed numbers disagree (e.g. LESCO_0008) costs 3 calls, which is harmless.
+- *Alternatives:* always 3 calls with field voting (3x quota on every bill), or a single call (accepts the variance).
+
+Otherwise: The model name comes from `MODEL_NAME`, with `FALLBACK_MODEL_NAME` used on model-not-found or persistent errors. A `python -m billdecoder.check` command verifies the key and the model.
 - *Why:* dense mixed Urdu/English tables and tilted photos are where a vision LLM adds the most value. A free tier is allowed by the guide.
 - *Alternatives:* OCR plus rules (brittle across layouts, can't read the Urdu FPA note), OCR then a text LLM (loses table geometry), or a local VLM (can't be hosted for free).
 
 ### D3. `BillFacts` is the single contract
 ```
 BillFacts
-+-- level1: Level1            # the 20 Guide §5.1 fields, exact names
++-- level1: Level1            # the 18 Guide §5.1 fields, exact names
 +-- history: [HistoryRow]     # month YYYY-MM, units, bill_amount?, payment?
 +-- fpa_month: YYYY-MM?       # incl. from Urdu text
 +-- lp_surcharges: [number]   # printed late-payment surcharge amounts
@@ -67,7 +74,15 @@ Consistency checks (line sum vs subtotal, payable vs current+arrears) only add `
   - FPA goes in `charges` only when printed inside the charges block. On LESCO_0001, "Total FPA" sits in the right-hand column next to Arrears and is added after Current Bill (8096 + 471 = 8567), so it is not a charges line and `current_bill = 8096`. The FPA amount is still captured in `BillFacts` for Q3.
   - Taxes and totals: only "Taxes" is printed, so `taxes=[]` and `total_taxes` = that amount. `total_charges` = the printed Net Electricity Charges when it is the charges subtotal, otherwise null.
 
-These rules live in the extraction prompt as per-provider guidance, with one worked example (KESC_0008 from Guide §5.5).
+Rules found while checking the training and test bills (2.7–2.8):
+- **Several meter registers** (TOU off-peak/peak, net-metering import/export, unlabelled rows): `previous_reading` and `current_reading` are null because no single reading is printed. `units_consumed` is the printed monthly total if there is one (KESC_0004: 901, KESC_0005: 286), otherwise null (LESCO_0005). Every register is kept in `BillFacts.net_metering.registers`.
+- **KE Net Metering Benefit** is printed after Current Bill Amount, so it is not a charge line. It goes in `net_metering_benefit`. A payable of 0 is consistent when current bill + arrears + benefit ≤ 0.
+- **Arrears like `39411 / 2`** (LESCO_0006) are read as 39411. The printed numbers confirm it: 5501 + 39411 = 44912 Grand Total.
+- **Credit payable** `54770CR` → -54770. **"NOT TO BE PAID"** in place of late amounts → `payable_after_due_date` null.
+- **Older LESCO itemised layout** (LESCO_0008: LESCO CHARGES / GOVT. CHARGES / TOTAL CHARGES columns): every non-blank line in the LESCO CHARGES column is a charge, and every line in GOVT. CHARGES is a tax (GST ON FPA → gst, ED ON FPA → electricity_duty). The two TOTAL rows are the subtotals. Current bill, Total FPA and payable come from the TOTAL CHARGES column as printed, even though this bill's own totals disagree (1601.56 + 308.44 = 1910 = payable, while Current Bill is 1678.50). The model follows the generic section rules here without layout-specific prompt text.
+- **History rows printed over the column header** (IESCO_0002's AUG 25) are still month rows. A LESCO/IESCO history normally has 12 rows.
+
+These rules live in the extraction prompt (`prompts/extraction_v2.md`) as per-provider guidance, with one worked example (KESC_0008 from Guide §5.5). Prompt examples come only from **training** bills; test bills never appear in prompts.
 
 ### D6. Calculators plus templates for Q1–Q12
 `analytics.py` holds pure functions over `BillFacts`:
@@ -94,8 +109,13 @@ The loop runs at most 4 tool rounds. A grounding check then extracts the answer'
 
 Template questions typed into the app (by exact match or chosen as a suggestion) use the D6 path directly.
 
+### D7a. Grounding and answer quality checks
+Answers are scrubbed for identifiers first, then every number is checked against the bill facts and the calculator/tool results (rounded to 0-2 decimals, sign ignored, small counts allowed). `tests/check_answers.py` applies the same rules to all Q1-Q12 answers for every cached bill. On net-metered bills with negative history units, unit-based answers add a sentence explaining that the units are net of solar export.
+
 ### D8. Cache
-`CACHE_DIR/extract/<sha256(image)>-<prompt_version>-<model>.json` stores only `BillFacts`. Batch and the app both read through it. Free-form answers are not cached across sessions. In the app, results live in `st.session_state` only.
+`CACHE_DIR/extract/<sha256(image)[:32]>-<prompt_version>.json` stores `{model, prompt_version, raw}`: the model's raw `RawBill` output (as-printed, no identifiers) and the model that produced it. The key leaves out the model name, so the committed cache works whichever model a reader configures. Normalisation and scrubbing run on every load, so normaliser fixes need no new API calls. Rejections are never cached.
+
+**The extraction cache is committed** (`source/.cache/extract/`). A judge re-running the batch then reproduces the submitted CSVs exactly, with no API key, quota or run-to-run variance. Deleting the folder (or bumping the prompt version) forces fresh extraction. Batch and the app both read through it. Free-form answers are not cached across sessions. In the app, results live in `st.session_state` only.
 
 ### D9. Error model
 Typed errors in `config.py`: `MissingApiKey`, `UnreadableImage`, `ModelError`, `QuotaExceeded`. The LLM client maps SDK errors to these. 429/5xx get exponential backoff (3 tries) before raising. The CLI prints one-line messages and the app shows `st.error` banners with a next step. Neither shows a stack trace.
@@ -118,7 +138,7 @@ A bar chart of `BillFacts.history` units by month, with the current month highli
 
 ## Risks / Trade-offs
 
-- [Gemini misreads a digit in a dense table] → Use the strongest free model, a 2000 px input and per-provider prompt guidance; check by eye against all 10 test images; consistency notes flag mismatches for review (without changing values).
+- [Gemini misreads a digit in a dense table] → Use the strongest free model, a 2000 px input and per-provider prompt guidance; check by eye against all 10 test images; consistency checks trigger retries (D2) and add notes, without ever changing values.
 - [Free-tier quota is cut or a model is renamed] → Model name from env, a fallback model, the `check` command, and a cache so a full re-run costs 0 calls once warmed.
 - [Unmasked PII reaches Google] → Disclosed in the app and README. Outputs are still scrubbed; this is an accepted trade-off for accuracy.
 - [Scrubber removes a legitimate number (e.g. a long amount)] → Patterns require identifier shapes (≥10-digit runs, CNIC dashes, lat/long decimals); unit tests run against real answer strings.

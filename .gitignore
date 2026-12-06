@@ -1,0 +1,20 @@
+# Secrets
+.env
+source/.env
+.streamlit/secrets.toml
+
+# Environments and caches
+.venv/
+source/.venv/
+# Caches are ignored, except the extraction cache: it holds only the model's identifier-free
+# output and is committed so a re-run reproduces the submitted CSVs without API calls.
+source/.cache/*
+!source/.cache/extract/
+source/.cache/extract/*.tmp
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor noise
+.DS_Store
+~$*

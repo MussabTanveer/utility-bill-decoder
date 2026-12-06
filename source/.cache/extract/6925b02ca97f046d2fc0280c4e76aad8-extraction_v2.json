@@ -1,0 +1,139 @@
+{
+ "readable": true,
+ "unreadable_reason": null,
+ "provider": "LESCO",
+ "tariff": "A-1b(03)T",
+ "sanctioned_load_kw": "10",
+ "bill_month": "2026-07",
+ "reading_date": "2026-07-17",
+ "issue_date": "2026-07-20",
+ "due_date": "2026-07-30",
+ "previous_reading": null,
+ "current_reading": null,
+ "units_consumed": null,
+ "registers": [
+  {
+   "label": null,
+   "previous_reading": "11561",
+   "current_reading": "12578",
+   "units": "1,017"
+  },
+  {
+   "label": null,
+   "previous_reading": "3260",
+   "current_reading": "3562",
+   "units": "302"
+  },
+  {
+   "label": null,
+   "previous_reading": "21822",
+   "current_reading": "22859",
+   "units": "1,037"
+  },
+  {
+   "label": null,
+   "previous_reading": "5",
+   "current_reading": "5",
+   "units": null
+  }
+ ],
+ "charges": [
+  {
+   "label": "Total Electricity Charges",
+   "type": "energy",
+   "amount": "17,367.77"
+  }
+ ],
+ "total_charges": "17,367.77",
+ "taxes": [],
+ "total_taxes": "3,358.23",
+ "current_bill": "20726",
+ "arrears": "-75496",
+ "payable_within_due_date": "54770CR",
+ "late_payment_amounts": [],
+ "late_payment_surcharges": [
+  "0"
+ ],
+ "fpa_amount": null,
+ "fpa_month": null,
+ "energy_pct": null,
+ "tax_pct": null,
+ "history": [
+  {
+   "month": "2025-08",
+   "units": "225",
+   "bill_amount": "-21,364",
+   "payment": null
+  },
+  {
+   "month": "2025-09",
+   "units": "-142",
+   "bill_amount": "-22,475",
+   "payment": null
+  },
+  {
+   "month": "2025-10",
+   "units": "-176",
+   "bill_amount": "-21,274",
+   "payment": null
+  },
+  {
+   "month": "2025-11",
+   "units": "-440",
+   "bill_amount": "-20,094",
+   "payment": null
+  },
+  {
+   "month": "2025-12",
+   "units": "-162",
+   "bill_amount": "-29,501",
+   "payment": null
+  },
+  {
+   "month": "2026-01",
+   "units": "359",
+   "bill_amount": "-8,052",
+   "payment": null
+  },
+  {
+   "month": "2026-02",
+   "units": "-809",
+   "bill_amount": "-6,686",
+   "payment": null
+  },
+  {
+   "month": "2026-03",
+   "units": "-818",
+   "bill_amount": "-38,209",
+   "payment": null
+  },
+  {
+   "month": "2026-04",
+   "units": "-402",
+   "bill_amount": "-34,226",
+   "payment": null
+  },
+  {
+   "month": "2026-05",
+   "units": "-1955",
+   "bill_amount": "-30,243",
+   "payment": null
+  },
+  {
+   "month": "2026-06",
+   "units": "-152",
+   "bill_amount": "-75,496",
+   "payment": null
+  }
+ ],
+ "net_metering": {
+  "labelled_net_metering": true,
+  "evidence": [
+   "NET METERING CONNECTION"
+  ],
+  "net_metering_benefit": null
+ },
+ "notes": [
+  "The bill history table header row is merged with the first data row in the image."
+ ]
+}

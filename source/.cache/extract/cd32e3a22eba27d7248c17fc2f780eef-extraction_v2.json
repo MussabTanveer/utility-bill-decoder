@@ -1,0 +1,167 @@
+{
+ "readable": true,
+ "unreadable_reason": null,
+ "provider": "KE",
+ "tariff": "A1-R",
+ "sanctioned_load_kw": "2",
+ "bill_month": "2026-09",
+ "reading_date": "2026-09-07",
+ "issue_date": "2026-09-10",
+ "due_date": "2026-09-24",
+ "previous_reading": "16538",
+ "current_reading": "16997",
+ "units_consumed": "459",
+ "registers": [],
+ "charges": [
+  {
+   "label": "Fixed Charges",
+   "type": "fixed",
+   "amount": "1,000.00"
+  },
+  {
+   "label": "Variable Upto 500 Units",
+   "type": "energy",
+   "amount": "17,878.05"
+  },
+  {
+   "label": "Uniform Quarterly Adjustment",
+   "type": "quarterly_adjustment",
+   "amount": "-705.63"
+  },
+  {
+   "label": "Uniform Quarterly Adjustment",
+   "type": "quarterly_adjustment",
+   "amount": "53.83"
+  },
+  {
+   "label": "FCA :Jul-26",
+   "type": "fpa",
+   "amount": "1,280.14"
+  },
+  {
+   "label": "Additional Surcharge (PHL)",
+   "type": "surcharge",
+   "amount": "1,482.57"
+  }
+ ],
+ "total_charges": "20,988.96",
+ "taxes": [
+  {
+   "label": "Electricity Duty",
+   "type": "electricity_duty",
+   "amount": "299.83"
+  },
+  {
+   "label": "Sales Tax u/s 3(1)*",
+   "type": "gst",
+   "amount": "3,831.98"
+  },
+  {
+   "label": "MUCT (KMC)",
+   "type": "municipal_tax",
+   "amount": "125.00"
+  }
+ ],
+ "total_taxes": "4,256.81",
+ "current_bill": "25,245.77",
+ "arrears": "-0.20",
+ "payable_within_due_date": "25,246",
+ "late_payment_amounts": [
+  "26,296",
+  "27,345"
+ ],
+ "late_payment_surcharges": [
+  "1,049.45",
+  "2,098.90"
+ ],
+ "fpa_amount": "1,280.14",
+ "fpa_month": "2026-07",
+ "energy_pct": "83.14",
+ "tax_pct": "16.86",
+ "history": [
+  {
+   "month": "2025-09",
+   "units": "374",
+   "bill_amount": null,
+   "payment": null
+  },
+  {
+   "month": "2025-10",
+   "units": "368",
+   "bill_amount": null,
+   "payment": null
+  },
+  {
+   "month": "2025-11",
+   "units": "277",
+   "bill_amount": null,
+   "payment": null
+  },
+  {
+   "month": "2025-12",
+   "units": "179",
+   "bill_amount": null,
+   "payment": null
+  },
+  {
+   "month": "2026-01",
+   "units": "151",
+   "bill_amount": null,
+   "payment": null
+  },
+  {
+   "month": "2026-02",
+   "units": "141",
+   "bill_amount": null,
+   "payment": null
+  },
+  {
+   "month": "2026-03",
+   "units": "221",
+   "bill_amount": null,
+   "payment": null
+  },
+  {
+   "month": "2026-04",
+   "units": "269",
+   "bill_amount": null,
+   "payment": null
+  },
+  {
+   "month": "2026-05",
+   "units": "286",
+   "bill_amount": null,
+   "payment": null
+  },
+  {
+   "month": "2026-06",
+   "units": "563",
+   "bill_amount": "31,254.95",
+   "payment": "31255.00"
+  },
+  {
+   "month": "2026-07",
+   "units": "622",
+   "bill_amount": "33,987.16",
+   "payment": "33987.00"
+  },
+  {
+   "month": "2026-08",
+   "units": "576",
+   "bill_amount": "30,854.13",
+   "payment": "30854.00"
+  },
+  {
+   "month": "2026-09",
+   "units": "459",
+   "bill_amount": null,
+   "payment": null
+  }
+ ],
+ "net_metering": {
+  "labelled_net_metering": false,
+  "evidence": [],
+  "net_metering_benefit": null
+ },
+ "notes": []
+}

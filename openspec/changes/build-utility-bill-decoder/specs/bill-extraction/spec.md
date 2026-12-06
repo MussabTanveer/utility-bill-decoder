@@ -33,7 +33,7 @@ For every successfully read bill, the system SHALL return a JSON object containi
 
 #### Scenario: All keys present
 - **WHEN** a bill is extracted
-- **THEN** the JSON contains all 20 Level 1 keys, even those whose value is null
+- **THEN** the JSON contains all 18 Level 1 keys, even those whose value is null
 
 #### Scenario: Grey-boxed value
 - **WHEN** a field's value on the bill is covered by a grey box

@@ -1,0 +1,120 @@
+{
+ "readable": true,
+ "unreadable_reason": null,
+ "provider": "LESCO",
+ "tariff": "A-2a(04)",
+ "sanctioned_load_kw": "1",
+ "bill_month": "2026-08",
+ "reading_date": "2026-08-26",
+ "issue_date": "2026-08-29",
+ "due_date": "2026-09-09",
+ "previous_reading": "22238",
+ "current_reading": "22303",
+ "units_consumed": "65",
+ "registers": [],
+ "charges": [
+  {
+   "label": "Total Electricity Charges",
+   "type": "energy",
+   "amount": "3,777.49"
+  }
+ ],
+ "total_charges": "3,777.49",
+ "taxes": [],
+ "total_taxes": "1,723.51",
+ "current_bill": "5501",
+ "arrears": "39411 / 2",
+ "payable_within_due_date": "44912",
+ "late_payment_amounts": [
+  "45088",
+  "45263"
+ ],
+ "late_payment_surcharges": [
+  "176",
+  "351"
+ ],
+ "fpa_amount": null,
+ "fpa_month": null,
+ "energy_pct": null,
+ "tax_pct": null,
+ "history": [
+  {
+   "month": "2025-08",
+   "units": "440",
+   "bill_amount": "52,906",
+   "payment": "52,906"
+  },
+  {
+   "month": "2025-09",
+   "units": "407",
+   "bill_amount": "23,954",
+   "payment": "25,632"
+  },
+  {
+   "month": "2025-10",
+   "units": "243",
+   "bill_amount": "15,558",
+   "payment": null
+  },
+  {
+   "month": "2025-11",
+   "units": "166",
+   "bill_amount": "27,502",
+   "payment": "27,502"
+  },
+  {
+   "month": "2025-12",
+   "units": "206",
+   "bill_amount": "13,486",
+   "payment": null
+  },
+  {
+   "month": "2026-01",
+   "units": "124",
+   "bill_amount": "23,089",
+   "payment": "23,089"
+  },
+  {
+   "month": "2026-02",
+   "units": "187",
+   "bill_amount": "12,775",
+   "payment": null
+  },
+  {
+   "month": "2026-03",
+   "units": "257",
+   "bill_amount": "31,115",
+   "payment": "31,692"
+  },
+  {
+   "month": "2026-04",
+   "units": "264",
+   "bill_amount": "17,999",
+   "payment": null
+  },
+  {
+   "month": "2026-05",
+   "units": "434",
+   "bill_amount": "47,317",
+   "payment": "48,257"
+  },
+  {
+   "month": "2026-06",
+   "units": "350",
+   "bill_amount": "22,523",
+   "payment": null
+  },
+  {
+   "month": "2026-07",
+   "units": "225",
+   "bill_amount": "38,441",
+   "payment": null
+  }
+ ],
+ "net_metering": {
+  "labelled_net_metering": false,
+  "evidence": [],
+  "net_metering_benefit": null
+ },
+ "notes": []
+}

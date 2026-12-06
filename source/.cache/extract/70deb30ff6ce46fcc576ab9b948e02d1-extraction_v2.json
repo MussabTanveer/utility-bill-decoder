@@ -1,0 +1,124 @@
+{
+ "model": "gemini-3.8-flash",
+ "prompt_version": "extraction_v2",
+ "raw": {
+  "readable": true,
+  "unreadable_reason": null,
+  "provider": "IESCO",
+  "tariff": "A-1a(01)",
+  "sanctioned_load_kw": "1.00",
+  "bill_month": "2026-08",
+  "reading_date": "2026-08-08",
+  "issue_date": "2026-08-09",
+  "due_date": "2026-08-24",
+  "previous_reading": "5949.08",
+  "current_reading": "6625.57",
+  "units_consumed": "676",
+  "registers": [],
+  "charges": [
+   {
+    "label": "Total Electricity Charges",
+    "type": "energy",
+    "amount": "29807"
+   }
+  ],
+  "total_charges": "29807",
+  "taxes": [],
+  "total_taxes": "8516",
+  "current_bill": "38323",
+  "arrears": "31203",
+  "payable_within_due_date": "69,897",
+  "late_payment_amounts": [
+   "71,388",
+   "72,878"
+  ],
+  "late_payment_surcharges": [
+   "1,491",
+   "2,981"
+  ],
+  "fpa_amount": "370.76",
+  "fpa_month": "2026-06",
+  "energy_pct": "77.78",
+  "tax_pct": "22.22",
+  "history": [
+   {
+    "month": "2025-08",
+    "units": "721",
+    "bill_amount": "80594",
+    "payment": "80594"
+   },
+   {
+    "month": "2025-09",
+    "units": "597",
+    "bill_amount": "32414",
+    "payment": "0"
+   },
+   {
+    "month": "2025-10",
+    "units": "656",
+    "bill_amount": "73264",
+    "payment": "73264"
+   },
+   {
+    "month": "2025-11",
+    "units": "182",
+    "bill_amount": "6395",
+    "payment": "6395"
+   },
+   {
+    "month": "2025-12",
+    "units": "143",
+    "bill_amount": "4767",
+    "payment": "4767"
+   },
+   {
+    "month": "2026-01",
+    "units": "155",
+    "bill_amount": "5816",
+    "payment": "5816"
+   },
+   {
+    "month": "2026-02",
+    "units": "175",
+    "bill_amount": "6844",
+    "payment": "0"
+   },
+   {
+    "month": "2026-03",
+    "units": "142",
+    "bill_amount": "13546",
+    "payment": "0"
+   },
+   {
+    "month": "2026-04",
+    "units": "154",
+    "bill_amount": "20670",
+    "payment": "20670"
+   },
+   {
+    "month": "2026-05",
+    "units": "267",
+    "bill_amount": "12125",
+    "payment": "0"
+   },
+   {
+    "month": "2026-06",
+    "units": "412",
+    "bill_amount": "34613",
+    "payment": "34613"
+   },
+   {
+    "month": "2026-07",
+    "units": "525",
+    "bill_amount": "28959",
+    "payment": "0"
+   }
+  ],
+  "net_metering": {
+   "labelled_net_metering": false,
+   "evidence": [],
+   "net_metering_benefit": null
+  },
+  "notes": []
+ }
+}

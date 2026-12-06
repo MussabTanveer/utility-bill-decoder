@@ -6,7 +6,7 @@ Electricity bills from K-Electric, LESCO and IESCO are hard to follow: they mix 
 
 ## What Changes
 
-- New Python solution under `source/` that reads a bill image (scan, screenshot or tilted phone photo) and, with one Gemini vision call, produces a structured `BillFacts` record. That record holds the 20 required Level 1 fields plus the history and extras that the answers need.
+- New Python solution under `source/` that reads a bill image (scan, screenshot or tilted phone photo) and, with one Gemini vision call, produces a structured `BillFacts` record. That record holds the 18 required Level 1 fields plus the history and extras that the answers need.
 - Deterministic calculators and templated answers for the 12 template questions (Q1–Q12). The numbers always come from code, never from the model.
 - Free-form questions in the app answered by Gemini using **function calling**: the calculators are exposed as tools over `BillFacts`, so the model chooses and phrases while code computes.
 - Personal-data protection by **data minimisation**: the extraction schema has no field that can hold PII, and an output scrubber removes identifier patterns from every value and answer. **No OCR-based redaction** before the model call; the provider's own grey boxes are the only masking.

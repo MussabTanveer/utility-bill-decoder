@@ -1,0 +1,167 @@
+{
+ "model": "vote:gemini-3.1-flash-lite",
+ "prompt_version": "extraction_v2",
+ "raw": {
+  "readable": true,
+  "unreadable_reason": null,
+  "provider": "LESCO",
+  "tariff": "A-1a(01)",
+  "sanctioned_load_kw": "2",
+  "bill_month": "2026-04",
+  "reading_date": "2026-04-15",
+  "issue_date": "2026-04-20",
+  "due_date": "2026-04-29",
+  "previous_reading": "6529",
+  "current_reading": "6618",
+  "units_consumed": "89",
+  "registers": [],
+  "charges": [
+   {
+    "label": "COST OF ELECTRICITY",
+    "type": "energy",
+    "amount": "938.5"
+   },
+   {
+    "label": "METER RENT",
+    "type": "meter_rent",
+    "amount": "193.60"
+   },
+   {
+    "label": "SERVICE RENT",
+    "type": "meter_rent",
+    "amount": "38.27"
+   },
+   {
+    "label": "F.C SURCHARGE",
+    "type": "surcharge",
+    "amount": "31.19"
+   },
+   {
+    "label": "QUARTERLY TARIFF ADJUSTMENT",
+    "type": "quarterly_adjustment",
+    "amount": "400"
+   }
+  ],
+  "total_charges": "1601.56",
+  "taxes": [
+   {
+    "label": "ELECTRICITY DUTY",
+    "type": "electricity_duty",
+    "amount": "14.54"
+   },
+   {
+    "label": "GST",
+    "type": "gst",
+    "amount": "256"
+   },
+   {
+    "label": "GST ON FPA",
+    "type": "gst",
+    "amount": "35"
+   },
+   {
+    "label": "ED ON FPA",
+    "type": "electricity_duty",
+    "amount": "2.90"
+   }
+  ],
+  "total_taxes": "308.44",
+  "current_bill": "1,678.50",
+  "arrears": null,
+  "payable_within_due_date": "1910",
+  "late_payment_amounts": [
+   "1981",
+   "2051"
+  ],
+  "late_payment_surcharges": [
+   "71",
+   "141"
+  ],
+  "fpa_amount": "231.5",
+  "fpa_month": "2026-02",
+  "energy_pct": null,
+  "tax_pct": null,
+  "history": [
+   {
+    "month": "2025-04",
+    "units": "103",
+    "bill_amount": "1,198",
+    "payment": "1,198"
+   },
+   {
+    "month": "2025-05",
+    "units": "174",
+    "bill_amount": "1,797",
+    "payment": "1,797"
+   },
+   {
+    "month": "2025-06",
+    "units": "194",
+    "bill_amount": "2,008",
+    "payment": "2,008"
+   },
+   {
+    "month": "2025-07",
+    "units": "181",
+    "bill_amount": "2,066",
+    "payment": "2,066"
+   },
+   {
+    "month": "2025-08",
+    "units": "177",
+    "bill_amount": "2,182",
+    "payment": "2,182"
+   },
+   {
+    "month": "2025-09",
+    "units": "153",
+    "bill_amount": "1,820",
+    "payment": "1,820"
+   },
+   {
+    "month": "2025-10",
+    "units": "135",
+    "bill_amount": "1,589",
+    "payment": "1,589"
+   },
+   {
+    "month": "2025-11",
+    "units": "59",
+    "bill_amount": "717",
+    "payment": "717"
+   },
+   {
+    "month": "2025-12",
+    "units": "123",
+    "bill_amount": "1,711",
+    "payment": "1,711"
+   },
+   {
+    "month": "2026-01",
+    "units": "168",
+    "bill_amount": "2,473",
+    "payment": "2,473"
+   },
+   {
+    "month": "2026-02",
+    "units": "136",
+    "bill_amount": "2,106",
+    "payment": "2,106"
+   },
+   {
+    "month": "2026-03",
+    "units": "139",
+    "bill_amount": "3,033",
+    "payment": "3,033"
+   }
+  ],
+  "net_metering": {
+   "labelled_net_metering": false,
+   "evidence": [],
+   "net_metering_benefit": null
+  },
+  "notes": [
+   "FPA month inferred from FPA label FPA FEB-26"
+  ]
+ }
+}

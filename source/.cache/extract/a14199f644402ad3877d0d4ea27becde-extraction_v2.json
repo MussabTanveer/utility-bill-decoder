@@ -1,0 +1,127 @@
+{
+ "readable": true,
+ "unreadable_reason": null,
+ "provider": "LESCO",
+ "tariff": "A-1A(01)",
+ "sanctioned_load_kw": "5",
+ "bill_month": "2026-09",
+ "reading_date": "2026-09-15",
+ "issue_date": "2026-09-18",
+ "due_date": "2026-09-28",
+ "previous_reading": "42159",
+ "current_reading": "42576",
+ "units_consumed": "417",
+ "registers": [],
+ "charges": [
+  {
+   "label": "Total Electricity Charges",
+   "type": "energy",
+   "amount": "19733"
+  },
+  {
+   "label": "Subsidies",
+   "type": "subsidy",
+   "amount": "0"
+  }
+ ],
+ "total_charges": "19733",
+ "taxes": [],
+ "total_taxes": "3833",
+ "current_bill": "23566",
+ "arrears": "0",
+ "payable_within_due_date": "24372",
+ "late_payment_amounts": [
+  "25,359",
+  "26,345"
+ ],
+ "late_payment_surcharges": [
+  "987",
+  "1,973"
+ ],
+ "fpa_amount": "806",
+ "fpa_month": "2026-07",
+ "energy_pct": "83.74",
+ "tax_pct": "16.26",
+ "history": [
+  {
+   "month": "2025-09",
+   "units": "30",
+   "bill_amount": "-377",
+   "payment": "30000"
+  },
+  {
+   "month": "2025-10",
+   "units": "829",
+   "bill_amount": "19504",
+   "payment": "20479"
+  },
+  {
+   "month": "2025-11",
+   "units": "239",
+   "bill_amount": "10054",
+   "payment": "10054"
+  },
+  {
+   "month": "2025-12",
+   "units": "123",
+   "bill_amount": "3873",
+   "payment": "3873"
+  },
+  {
+   "month": "2026-01",
+   "units": "96",
+   "bill_amount": "2717",
+   "payment": "2717"
+  },
+  {
+   "month": "2026-02",
+   "units": "73",
+   "bill_amount": "2415",
+   "payment": "2415"
+  },
+  {
+   "month": "2026-03",
+   "units": "78",
+   "bill_amount": "4235",
+   "payment": "4235"
+  },
+  {
+   "month": "2026-04",
+   "units": "128",
+   "bill_amount": "6868",
+   "payment": "6868"
+  },
+  {
+   "month": "2026-05",
+   "units": "201",
+   "bill_amount": "10883",
+   "payment": "10883"
+  },
+  {
+   "month": "2026-06",
+   "units": "245",
+   "bill_amount": "12688",
+   "payment": "12688"
+  },
+  {
+   "month": "2026-07",
+   "units": "327",
+   "bill_amount": "17189",
+   "payment": "17189"
+  },
+  {
+   "month": "2026-08",
+   "units": "426",
+   "bill_amount": "23655",
+   "payment": "23655"
+  }
+ ],
+ "net_metering": {
+  "labelled_net_metering": false,
+  "evidence": [],
+  "net_metering_benefit": null
+ },
+ "notes": [
+  "FPA month inferred from Urdu note mentioning July 26."
+ ]
+}
